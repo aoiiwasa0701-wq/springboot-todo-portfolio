@@ -3,6 +3,7 @@ package com.example.todo;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestBuilders.formLogin;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestBuilders.logout;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.security.test.web.servlet.response.SecurityMockMvcResultMatchers.authenticated;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -39,5 +40,14 @@ class RenderDemoTest {
         mvc.perform(get("/todo/index").with(user(account.getUsername())))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("デモ用資料を作成する")));
+    }
+
+    @Test
+    void allowsLoginLogoutAndReloginInTheSameProcess() throws Exception {
+        mvc.perform(formLogin().user(account.getUsername()).password(account.getPassword()))
+                .andExpect(authenticated().withUsername(account.getUsername()));
+        mvc.perform(logout()).andExpect(status().is3xxRedirection());
+        mvc.perform(formLogin().user(account.getUsername()).password(account.getPassword()))
+                .andExpect(authenticated().withUsername(account.getUsername()));
     }
 }

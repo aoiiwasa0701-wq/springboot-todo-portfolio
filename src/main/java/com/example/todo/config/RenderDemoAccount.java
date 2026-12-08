@@ -14,15 +14,17 @@ import org.springframework.stereotype.Service;
 public class RenderDemoAccount implements UserDetailsService {
     private static final String USERNAME = "rose-demo";
     private final String password = UUID.randomUUID().toString();
-    private final UserDetails user = User.withUsername(USERNAME)
-            .password("{bcrypt}" + new BCryptPasswordEncoder().encode(password)).roles("USER").build();
+    private final String encodedPassword = "{bcrypt}" + new BCryptPasswordEncoder().encode(password);
 
     @Override
     public UserDetails loadUserByUsername(String username) {
         if (!USERNAME.equals(username)) {
             throw new UsernameNotFoundException("Demo user not found");
         }
-        return user;
+        return User.withUsername(USERNAME)
+                .password(encodedPassword)
+                .roles("USER")
+                .build();
     }
 
     public String getUsername() {
