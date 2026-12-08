@@ -1,6 +1,8 @@
 package com.example.todo.controller;
 
 import java.time.LocalDate;
+import java.util.Optional;
+import com.example.todo.config.RenderDemoAccount;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -22,9 +24,11 @@ import com.example.todo.entity.Todo;
 public class IndexController {
 
     private final TodoService todoService;
+    private final Optional<RenderDemoAccount> demoAccount;
 
-    public IndexController(TodoService todoService) {
+    public IndexController(TodoService todoService, Optional<RenderDemoAccount> demoAccount) {
         this.todoService=todoService;
+        this.demoAccount = demoAccount;
     }
 
     @GetMapping("/todo/index")
@@ -46,7 +50,8 @@ public class IndexController {
         return "todo/index";
     }
     @GetMapping("/login")
-    public String login() {
+    public String login(Model model) {
+        demoAccount.ifPresent(account -> model.addAttribute("renderDemo", account));
         return "todo/login";
     }
     @GetMapping("/todo/register")

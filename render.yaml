@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: rose-days-portfolio
+    runtime: docker
+    plan: free
+    branch: main
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /login
+    autoDeployTrigger: off

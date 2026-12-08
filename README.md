@@ -60,3 +60,9 @@ CREATE TABLE todos (
 ```
 
 自動テストはWindowsなら `./mvnw.cmd test`、macOS/Linuxなら `./mvnw test` で実行します。未完了一覧への表示、登録、完了、CSRF保護をH2で確認します。
+
+## Renderの公開デモ
+
+Renderでは、リポジトリの `main` をDockerのWeb Serviceとして接続し、インスタンスタイプに **Free** を選びます。Dockerfileのパスは `./Dockerfile`、ヘルスチェックは `/login` です。同じ設定は `render.yaml` にも記載しています。手動で追加する環境変数はありません。ポートはRenderの `PORT` を使います。
+
+Dockerfileは `render` プロファイルで起動し、メモリ内H2と架空の初期タスクを利用します。ログイン画面には起動ごとに生成する公開デモ用の認証情報が表示されます。タスクはデモの利用者間で共有され、再起動すると初期状態に戻ります。架空の内容を入力してください。

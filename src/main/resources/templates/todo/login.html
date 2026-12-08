@@ -11,6 +11,12 @@
   <section class="form-panel">
     <p class="brand"><span class="brand-mark" aria-hidden="true">✿</span> Rose Days</p>
     <h1>ログイン</h1>
+    <aside th:if="${renderDemo}" class="empty" aria-label="公開デモのログイン情報">
+      <strong>公開デモのログイン情報</strong><br>
+      ユーザー名 <code th:text="${renderDemo.username}"></code><br>
+      パスワード <code style="overflow-wrap:anywhere" th:text="${renderDemo.password}"></code>
+      <br><small>タスクには架空の内容を入力してください。</small>
+    </aside>
     <p class="login-error" th:if="${param.error}" role="alert">ユーザー名またはパスワードが正しくありません。</p>
     <form class="fields" method="post" th:action="@{/login}">
       <label for="username">ユーザー名</label><input id="username" name="username" autocomplete="username" required>
